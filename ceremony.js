@@ -121,7 +121,7 @@ export function mountCeremony({ onRefresh, onGoRanking, onPreview }) {
     if (!winners.length) {
       kicker.textContent = '首席旺友';
       setTitle('虚位以待');
-      count.textContent = '尚无公开旺票 · 每只都值得被看见';
+      count.textContent = '静候第一张旺票';
       restoreAwardFocus();
       return;
     }
