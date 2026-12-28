@@ -302,7 +302,8 @@ function renderPoem(animate = false, target) {
   document.querySelectorAll('[data-poem-title]').forEach(element => { element.textContent = poem.title; });
   document.querySelectorAll('[data-poem-lines]').forEach(element => {
     element.replaceChildren();
-    poem.lines.forEach((line, index) => {
+    const lines = element.closest('.poem-sign') ? poem.lines.flatMap(line => line.match(/[^，。]+[，。]/g)) : poem.lines;
+    lines.forEach((line, index) => {
       if (index) element.append(document.createElement('br'));
       element.append(document.createTextNode(line));
     });
