@@ -1,0 +1,49 @@
+#blessing-library{border:1px solid #b48a4c;border-radius:15px;padding:0;width:min(550px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);overflow:visible;background:#fcf7ed;color:#4b2d21;box-shadow:0 24px 100px #35131e66}
+#blessing-library::backdrop{background:#3c151fc9;backdrop-filter:blur(6px)}
+#blessing-library .blessing-shell{max-height:calc(100dvh - 34px);overflow-y:auto;border-radius:inherit;padding:31px 32px 23px;background:radial-gradient(ellipse at 100% 0,#f4d79530,transparent 55%)}
+#blessing-library button,#blessing-library a,#blessing-library select{touch-action:manipulation}
+#blessing-library button:focus-visible,#blessing-library a:focus-visible,#blessing-library select:focus-visible{outline:3px solid #c49038;outline-offset:4px}
+#blessing-library .blessing-close{position:absolute;z-index:2;right:11px;top:11px;width:35px;height:35px;border:1px solid #cfb68d;border-radius:50%;background:#fff9ef;color:#773d26;font-size:27px;line-height:1;display:flex;align-items:center;justify-content:center}
+#blessing-library .blessing-close:after{content:"";position:absolute;inset:-5px}
+#blessing-library .blessing-kicker{font-size:8px;letter-spacing:.15em;color:#927243;margin:0 35px 9px 0}
+#blessing-library .blessing-header h2{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-size:33px;font-weight:800;letter-spacing:.08em;line-height:1.35;color:#8d2b20;margin:0}
+#blessing-library .blessing-intro{font-size:11px;color:#80654a;margin:7px 0 0}
+#blessing-library .blessing-toolbar{margin:22px 0 18px}
+#blessing-library .blessing-scene-label{display:block;font-size:10px;color:#876544;margin-bottom:7px}
+#blessing-library .blessing-scene{display:block;width:100%;min-height:43px;border:1px solid #d2b98f;border-radius:5px;background:#fffdf6;color:#65442d;padding:8px 33px 8px 12px;font-size:12px;cursor:pointer}
+#blessing-library .blessing-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #d7b36b;border-radius:7px;padding:18px 25px 25px;background:linear-gradient(120deg,#fffaf0,#fff4d9);box-shadow:inset 0 0 0 5px #fff9e9,inset 0 0 0 6px #dbbb8144,0 6px 18px #a47c2b0b}
+#blessing-library .blessing-card:after{content:"";position:absolute;inset:auto -25px -67px;height:105px;border-radius:50%;border-top:1px solid #b48c3844;background:#d9b55d12;pointer-events:none;z-index:-1}
+#blessing-library .blessing-card.blessing-unfurl{animation:blessing-unfurl .52s cubic-bezier(.18,.7,.2,1) both}
+@keyframes blessing-unfurl{from{clip-path:inset(0 0 62% 0 round 7px);transform:translateY(5px);opacity:.6}to{clip-path:inset(0 round 7px);transform:translateY(0);opacity:1}}
+#blessing-library .blessing-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+#blessing-library .blessing-number{font-size:9px;letter-spacing:.08em;color:#927048}
+#blessing-library .blessing-seal{display:flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #a33322;color:#a33322;font-family:"Songti SC","STSong",serif;font-size:20px;line-height:1;transform:rotate(-6deg);box-shadow:inset 0 0 0 2px #fff6e2,inset 0 0 0 3px #a3332270;user-select:none;flex:none}
+#blessing-library .blessing-dog{display:flex;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #ddc49a88;margin-bottom:19px}
+#blessing-library .blessing-dog img{width:65px;height:65px;border-radius:50%;border:2px solid #fdf1d2;box-shadow:0 0 0 1px #d4ad69;object-fit:cover;flex:none}
+#blessing-library .blessing-dog span{font-size:11px;color:#885d36;line-height:1.8}
+#blessing-library .blessing-quote-title{font-size:12px;font-weight:600;color:#8e542f;letter-spacing:.06em;line-height:1.6;margin:0 0 12px}
+#blessing-library .blessing-lines{font-family:"Noto Serif CJK SC","Songti SC","STSong","SimSun",serif;font-size:21px;line-height:1.95;color:#683526;letter-spacing:.03em;user-select:text;-webkit-user-select:text;overflow-wrap:break-word}
+#blessing-library .blessing-lines p{font:inherit;line-height:inherit;letter-spacing:inherit;margin:0}
+#blessing-library .blessing-lines.is-poem{font-size:22px;line-height:2;letter-spacing:.12em;text-align:center}
+#blessing-library .blessing-lines.is-poem p{white-space:nowrap;overflow-wrap:normal}
+#blessing-library .blessing-status{font-size:9px;line-height:1.8;color:#92734e;margin:13px 0 17px;min-height:16px}
+#blessing-library .blessing-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+#blessing-library .blessing-actions button,#blessing-library .blessing-retry{border:1px solid #d3b88f;border-radius:5px;padding:9px 13px;min-height:42px;font-size:11px;font-weight:650;background:#fffaf1;color:#794b2a;white-space:nowrap}
+#blessing-library .blessing-actions .blessing-draw{background:#982b23;border-color:#982b23;color:#fff0cc}
+#blessing-library .blessing-actions .blessing-copy{background:linear-gradient(115deg,#f9e8b5,#f0d18d);border-color:#d0aa5d;color:#683d20}
+#blessing-library .blessing-actions .blessing-select-text{border:0;font-size:10px;font-weight:500;padding-inline:3px;margin-left:auto;background:transparent;border-bottom:1px solid #cfb084;border-radius:0;min-height:34px}
+#blessing-library .blessing-actions button:hover,#blessing-library .blessing-retry:hover{filter:brightness(1.035)}
+#blessing-library .blessing-actions button:disabled{opacity:.45;cursor:default}
+#blessing-library .blessing-footer{border-top:1px solid #e0cba9;margin-top:21px;padding-top:15px}
+#blessing-library .blessing-download{display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid #b99260;color:#8b4229;font-size:11px;font-weight:650;padding-bottom:3px}
+#blessing-library .blessing-footer p{font-size:9px;line-height:1.85;color:#8a7458;margin:10px 0 0}
+#blessing-library .blessing-error{border:1px dashed #c99e67;border-radius:7px;text-align:center;padding:30px 18px;background:#fff5e4}
+#blessing-library .blessing-error strong{font-family:"Noto Serif CJK SC","Songti SC",serif;font-size:23px;letter-spacing:.05em;color:#943c26}
+#blessing-library .blessing-error p{font-size:11px;line-height:1.9;color:#876548;margin:12px 0}
+#blessing-library .blessing-error .blessing-error-detail{font-size:9px;color:#8d5339;overflow-wrap:anywhere}
+#blessing-library .blessing-error .blessing-retry{margin-top:7px}
+@media(max-width:600px){#blessing-library{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 24px);border-radius:12px}#blessing-library .blessing-shell{max-height:calc(100dvh - 26px);padding:26px 22px 21px}#blessing-library .blessing-header h2{font-size:29px}#blessing-library .blessing-kicker{font-size:6px;letter-spacing:.1em}#blessing-library .blessing-intro{font-size:10px}#blessing-library .blessing-toolbar{margin:19px 0 16px}#blessing-library .blessing-card{padding:15px 20px 22px}#blessing-library .blessing-card-top{margin-bottom:15px}#blessing-library .blessing-number{font-size:8px}#blessing-library .blessing-quote-title{font-size:11px;margin-bottom:10px}#blessing-library .blessing-lines{font-size:19px;line-height:1.95;letter-spacing:.02em}#blessing-library .blessing-lines.is-poem{font-size:21px;letter-spacing:.07em;line-height:2}#blessing-library .blessing-status{font-size:8px;margin-bottom:15px}#blessing-library .blessing-actions{gap:8px}#blessing-library .blessing-actions button{font-size:11px;min-height:44px;padding:9px 11px}#blessing-library .blessing-actions .blessing-select-text{font-size:9px;min-height:40px;padding-inline:0}#blessing-library .blessing-dog{gap:10px}#blessing-library .blessing-dog img{width:58px;height:58px}#blessing-library .blessing-dog span{font-size:10px}#blessing-library .blessing-footer{margin-top:19px;padding-top:13px}#blessing-library .blessing-download{font-size:10px}#blessing-library .blessing-footer p{font-size:8px}#blessing-library .blessing-error{padding:25px 15px}#blessing-library .blessing-error strong{font-size:21px}}
+@media(max-width:360px){#blessing-library .blessing-shell{padding-inline:18px}#blessing-library .blessing-card{padding-inline:16px}#blessing-library .blessing-lines{font-size:18px}#blessing-library .blessing-lines.is-poem{font-size:18px;letter-spacing:.04em}#blessing-library .blessing-actions{gap:7px}#blessing-library .blessing-actions button{padding-inline:9px;font-size:10px}#blessing-library .blessing-actions .blessing-select-text{font-size:9px}#blessing-library .blessing-scene{font-size:11px}#blessing-library .blessing-error strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#blessing-library *,#blessing-library *:before,#blessing-library *:after{animation:none!important;transition:none!important}}
+.effects-off #blessing-library *{animation:none!important;transition:none!important}
+@media(max-width:600px){#blessing-library .blessing-actions .blessing-select-text{min-height:44px}}

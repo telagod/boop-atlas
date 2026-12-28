@@ -1,6 +1,9 @@
 import { breeds, photos } from './catalog.js';
 import { API_BASE } from './config.js';
 import { playLucky, setEffectsEnabled, cancelEffects } from './effects.js';
+import { mountLeaderboard } from './leaderboard.js';
+import { mountCeremony } from './ceremony.js';
+import { mountBlessings } from './blessings.js';
 
 const $ = (selector) => document.querySelector(selector);
 const breedMap = new Map(breeds.map(breed => [breed.id, breed]));
@@ -28,6 +31,11 @@ let voterId;
 let effectsEnabled = true;
 let poemIndex = 0;
 const downloadIntents = new Map();
+let rankingView;
+let ceremonyView;
+let blessingsView;
+let rankingActive = new URLSearchParams(location.search).get('view') === 'ranking';
+let publicError = null;
 const poems = [
   { title: '迎财', lines: ['小犬衔春入户来，金铃一响杏花开。', '今朝借得汪汪意，替君迎福又招财。'] },
   { title: '开市', lines: ['小铺晨开挂彩绸，绒团端坐柜台头。', '客来先递三分笑，满巷春光一袋收。'] },
@@ -36,6 +44,7 @@ const poems = [
 
 function toast(message) {
   const element = $('#toast');
+  (document.querySelector('dialog[open]') || document.body).append(element);
   element.textContent = message;
   element.classList.add('visible');
   clearTimeout(toastTimer);
@@ -186,6 +195,15 @@ function updatePreview() {
   $('#next-photo').disabled = previewPhotos.length < 2;
   updateFavoriteButtons();
   updatePublicNumbers();
+  $('#preview-blessing-text').textContent = '正在取来这张头像的专属祝福…';
+  $('#copy-photo-blessing').disabled = true;
+  blessingsView.quoteFor(photo.id).then(quote => {
+    if (previewPhotos[previewIndex].id !== photo.id) return;
+    $('#preview-blessing-text').textContent = quote ? quote.text : '这张投稿未附专属句，也可以从旺财签筒挑一句祝福。';
+    $('#copy-photo-blessing').disabled = !quote;
+  }).catch(() => {
+    if (previewPhotos[previewIndex].id === photo.id) $('#preview-blessing-text').textContent = '专属祝福暂未取到，请稍后再打开预览；原图下载照常可用。';
+  });
 }
 
 function openPreview(id, list = visiblePhotos) {
@@ -263,7 +281,9 @@ dialog.addEventListener('close', () => {
   document.body.classList.remove('modal-open');
   document.body.append($('#toast'));
   window.scrollTo({ top: scrollPosition, behavior: 'instant' });
-  (returnFocus?.isConnected ? returnFocus : $('#favorites-filter')).focus({ preventScroll: true });
+  const replacement = returnFocus?.dataset.rankingKey && document.querySelector(`[data-ranking-key="${returnFocus.dataset.rankingKey}"]`);
+  (returnFocus?.isConnected ? returnFocus : replacement || (rankingActive ? $('#leaderboard-view button') : $('#favorites-filter'))).focus({ preventScroll: true });
+  if (rankingActive) refreshStats();
 });
 $('#preview-image').addEventListener('error', () => { $('#image-error').hidden = false; });
 $('#retry-image').addEventListener('click', () => {
@@ -272,6 +292,7 @@ $('#retry-image').addEventListener('click', () => {
   image.src = `assets/jpg/${previewPhotos[previewIndex].id}.jpg`;
 });
 document.addEventListener('keydown', event => {
+  if (event.target.closest('#ceremony, #blessing-library')) return;
   const typing = /INPUT|SELECT|TEXTAREA/.test(event.target.tagName);
   if (dialog.open && !typing) {
     if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -280,6 +301,7 @@ document.addEventListener('keydown', event => {
     }
   } else if (event.key === '/' && !typing && !event.ctrlKey && !event.metaKey && !event.altKey) {
     event.preventDefault();
+    if (rankingActive) navigateRanking(false);
     search.focus();
   }
 });
@@ -344,6 +366,7 @@ function updateEffects() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('#effects-toggle').setAttribute('aria-pressed', String(effectsEnabled));
   $('#effects-toggle').textContent = !effectsEnabled ? '特效 关' : reduced ? '特效 静态' : '特效 开';
+  document.dispatchEvent(new CustomEvent('boop-effects-change', { detail: { enabled: effectsEnabled } }));
 }
 $('#effects-toggle').addEventListener('click', () => {
   effectsEnabled = !effectsEnabled;
@@ -378,10 +401,10 @@ function updatePublicNumbers() {
     $('#bundle-jpg').textContent = totals.jpg.toLocaleString();
     $('#bundle-png').textContent = totals.png.toLocaleString();
     $('#stats-since').textContent = `自 ${new Date(publicStats.startedAt).toLocaleDateString('zh-CN')} 起真实累计`;
-    document.querySelectorAll('[data-votes]').forEach(element => { element.textContent = publicStats.photos[element.dataset.votes].votes; });
-    document.querySelectorAll('[data-downloads]').forEach(element => { element.textContent = publicStats.photos[element.dataset.downloads].downloads; });
+    grid.querySelectorAll('[data-votes]').forEach(element => { element.textContent = publicStats.photos[element.dataset.votes].votes; });
+    grid.querySelectorAll('[data-downloads]').forEach(element => { element.textContent = publicStats.photos[element.dataset.downloads].downloads; });
   }
-  document.querySelectorAll('[data-vote-id]').forEach(button => {
+  grid.querySelectorAll('[data-vote-id]').forEach(button => {
     const id = button.dataset.voteId;
     button.disabled = !publicStats || !voterId || pendingVotes.has(id);
     const voted = myVotes.has(id);
@@ -396,16 +419,22 @@ function updatePublicNumbers() {
     $('#preview-vote').setAttribute('aria-pressed', String(voted));
     $('#preview-vote').textContent = `${voted ? '已投旺票 · 点击撤回' : '投一张公开旺票'} · ${publicStats ? publicStats.photos[id].votes : '—'} 票 / ${publicStats ? publicStats.photos[id].downloads : '—'} 次下载`;
   }
+  rankingView?.update(publicStats, myVotes, pendingVotes, publicError);
+  ceremonyView?.update(publicStats, publicError);
 }
 async function refreshStats() {
   $('#refresh-stats').disabled = true;
   try {
     publicStats = await api('/stats');
+    publicError = null;
     myVotes = new Set(publicStats.myVotes);
     updatePublicNumbers();
     statsStatus(`已同步全站真实统计 · ${new Date().toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' })}。匿名浏览器每张限一票，可撤回。`);
     if ($('#sort-order').value !== 'default') renderGallery();
   } catch (error) {
+    publicError = '公共数据暂未同步，请稍后刷新。';
+    rankingView?.update(publicStats, myVotes, pendingVotes, publicError);
+    ceremonyView?.update(publicStats, publicError);
     statsStatus(`${error.message || '公共统计暂时不可用。'}${publicStats ? ' 当前保留上次同步的数据。' : ' 数字暂未读取。'}图库与下载照常可用，点 ↻ 重试。`, true);
   } finally { $('#refresh-stats').disabled = false; }
 }
@@ -431,7 +460,7 @@ async function voteFor(id, origin) {
     pendingVotes.delete(id);
     updatePublicNumbers();
     if (restoreFocus) {
-      const button = dialog.open && previewPhotos[previewIndex].id === id ? $('#preview-vote') : document.querySelector(`[data-vote-id="${id}"]`);
+      const button = dialog.open && previewPhotos[previewIndex].id === id ? $('#preview-vote') : origin.dataset.rankingKey ? document.querySelector(`[data-ranking-key="${origin.dataset.rankingKey}"]`) : document.querySelector(`[data-vote-id="${id}"]`);
       button?.focus({ preventScroll: true });
     }
   }
@@ -453,9 +482,11 @@ async function reportEvent(event) {
     }
   } catch (error) {
     statsStatus('本次统计未确认；下载照常进行。可稍后刷新公共统计查看。', true);
+    if (rankingActive) toast(event.type === 'download' ? '本次下载统计未确认；图片下载照常进行，稍后可刷新查看。' : '本次访问统计未确认，榜单仍可浏览。');
   }
 }
 function downloadIntent(event, photoId, bundle) {
+  const origin = event.target.closest('a') || event.currentTarget;
   const key = photoId || bundle;
   const now = Date.now();
   const previous = downloadIntents.get(key);
@@ -464,17 +495,20 @@ function downloadIntent(event, photoId, bundle) {
   intent.clickedAt = now;
   downloadIntents.set(key, intent);
   reportEvent({ eventId: intent.eventId, type: 'download', ...(photoId ? { photoId } : { bundle }) });
-  if (photoId) {
+  if (photoId && dialog.open) {
     $('#save-guidance').textContent = '已发起头像下载。保存图片后，前往微信等应用的头像设置里更换；若浏览器直接打开图片，请长按或右键保存。';
     $('#preview-sign').open = true;
     renderPoem(true);
     const anchor = $('#preview-ingot');
-    playLucky('download', { origin: event.currentTarget, target: anchor, host: dialog });
+    playLucky('download', { origin, target: anchor, host: dialog });
+  } else if (photoId) {
+    playLucky('vote', { origin, target: origin });
+    toast('头像下载已发起。保存图片后，前往应用头像设置更换，愿好事汪汪来。');
   } else {
     $('#bundle-sign').hidden = false;
     $('#bundle-sign').open = true;
     renderPoem(true, $('#bundle-sign'));
-    playLucky('download', { origin: event.currentTarget, target: event.currentTarget.querySelector('.ingot-anchor') });
+    playLucky('download', { origin, target: origin.querySelector('.ingot-anchor') });
     toast('整包下载已发起，好签也为你留在下载区。保存后再去应用中更换头像。');
   }
 }
@@ -490,6 +524,48 @@ try {
   voterId = null;
   toast('浏览器未允许保存匿名标识，公开投票暂不可用；下载与收藏仍可使用。');
 }
+rankingView = mountLeaderboard({ photos: collection, breeds, onPreview: id => openPreview(id, collection), onVote: voteFor, onDownload: (id, event) => downloadIntent(event, id), onRefresh: refreshStats });
+const cheer = document.createElement('button');
+cheer.type = 'button';
+cheer.className = 'ranking-cheer-entry';
+cheer.dataset.blessingsOpen = '上榜打气';
+cheer.textContent = '给旺友抽句打气话 ↗';
+$('#ranking-ceremony').after(cheer);
+ceremonyView = mountCeremony({ onRefresh: refreshStats, onGoRanking: () => navigateRanking(true), onPreview: id => openPreview(id, collection) });
+blessingsView = mountBlessings({ onToast: toast });
+$('#copy-photo-blessing').addEventListener('click', () => blessingsView.copyQuote(previewPhotos[previewIndex].id));
+function navigateRanking(active, push = true) {
+  rankingActive = active;
+  document.documentElement.classList.toggle('is-ranking', active);
+  $('#home-content').hidden = active;
+  rankingView.setActive(active);
+  $('.skip-link').href = active ? '#leaderboard-view' : '#gallery';
+  $('.skip-link').textContent = active ? '跳到旺财榜' : '跳到头像图库';
+  $('.nav-ranking').setAttribute('aria-current', active ? 'page' : 'false');
+  document.title = active ? '旺财榜 · 哪只小狗最旺财？｜鼻尖碰碰 Boop Atlas' : '鼻尖碰碰 · Boop Atlas｜换上小狗头像，财运旺旺来';
+  if (push) history.pushState({}, '', active ? '?view=ranking' : './#gallery');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  if (push) refreshStats();
+}
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-ranking-link]');
+  if (link && !event.ctrlKey && !event.metaKey && !event.shiftKey && event.button === 0) {
+    event.preventDefault();
+    navigateRanking(true);
+  }
+  if (event.target.closest('[data-ceremony-open], #ranking-ceremony')) ceremonyView.open(publicStats);
+  const blessing = event.target.closest('[data-blessings-open]');
+  if (blessing) {
+    const open = () => blessingsView.open(blessing.dataset.blessingsOpen || undefined);
+    if (dialog.open) { dialog.addEventListener('close', open, { once: true }); dialog.close(); }
+    else open();
+  }
+});
+window.addEventListener('popstate', () => {
+  navigateRanking(new URLSearchParams(location.search).get('view') === 'ranking', false);
+  if (rankingActive) refreshStats();
+});
+navigateRanking(rankingActive, false);
 const initialStats = refreshStats();
 let opened = false;
 function reportOpen() {
@@ -502,3 +578,5 @@ document.addEventListener('visibilitychange', reportOpen);
 reportOpen();
 const linkedPhoto = new URLSearchParams(location.search).get('dog');
 if (collection.some(photo => photo.id === linkedPhoto)) openPreview(linkedPhoto, collection);
+if (new URLSearchParams(location.search).get('ceremony') === '1') ceremonyView.open(publicStats);
+if (new URLSearchParams(location.search).get('blessings') === '1') blessingsView.open();
