@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5ec">
+  <title>鼻尖碰碰 · Boop Atlas｜180 张大鼻头狗狗头像</title>
+  <meta name="description" content="36 个犬种，180 张大鼻头狗狗头像。搜索你喜欢的狗狗，试试圆头像，把一点毛茸茸的快乐带走。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="鼻尖碰碰 · Boop Atlas">
+  <meta property="og:description" content="鼻尖一碰，快乐发生。36 个犬种，180 张大鼻头狗狗头像，等你来挑。">
+  <meta property="og:url" content="https://telagod.github.io/boop-atlas/">
+  <meta property="og:image" content="https://telagod.github.io/boop-atlas/assets/cover.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="756">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="assets/nose.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="canonical" href="https://telagod.github.io/boop-atlas/">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#gallery">跳到头像图库</a>
+  <header class="site-header page-width">
+    <a class="brand" href="./" aria-label="鼻尖碰碰 Boop Atlas 首页">
+      <img src="assets/nose.svg" width="44" height="44" alt="">
+      <span><strong>鼻尖碰碰</strong><span class="brand-en">BOOP ATLAS</span></span>
+    </a>
+    <nav aria-label="主导航">
+      <a class="nav-gallery" href="#gallery">逛逛头像</a>
+      <a href="#download">整包带走 <span aria-hidden="true">↗</span></a>
+      <a class="github-link" href="https://github.com/telagod/boop-atlas" aria-label="在 GitHub 查看项目">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero page-width" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> 毛茸茸的头像图鉴 <span class="edition">VOL. 01 + 02</span></p>
+        <h1 id="hero-title">鼻尖一碰，<br><span>快乐发生。</span></h1>
+        <p class="hero-description">把距离拉近一点，把烦恼放远一点。<br>这里有 180 个湿漉漉的鼻尖，和一个等着换头像的你。</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#gallery">来，挑个新头像 <span aria-hidden="true">↗</span></a>
+          <span class="hero-note">免费浏览 · 无需登录</span>
+        </div>
+        <div class="hero-stats"><span><b>36</b> 个犬种</span><span><b>180</b> 张小表情</span><span><b>∞</b> 份好心情</span></div>
+      </div>
+      <div class="hero-art">
+        <span class="boop-stamp" aria-hidden="true">BOOP!<svg viewBox="0 0 70 18"><path d="M3 12Q32 23 65 3"/></svg></span>
+        <button class="hero-photo" id="hero-open" aria-label="预览拉布拉多：歪头偷看">
+          <img id="hero-image" src="assets/jpg/01-01.jpg" width="1254" height="1254" alt="拉布拉多歪着头，把大鼻尖凑近镜头" fetchpriority="high">
+          <span class="photo-tag"><i></i><span id="hero-label">01 / 拉布拉多</span></span>
+        </button>
+        <div class="hero-caption"><span>距离 0.01 米的心动</span><button id="hero-shuffle" type="button">换一只 <span aria-hidden="true">⟳</span></button></div>
+        <svg class="hero-scribble" viewBox="0 0 90 70" aria-hidden="true"><path d="M10 62Q-1 12 47 14M34 3l15 11-16 10M59 49l13 9m-5-22 18 2"/></svg>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><span>小头像，大鼻头</span><span>✳</span><span>STAY CLOSE. BOOP MORE.</span><span>✳</span><span>今日份可爱，已就位</span><span>✳</span><span>36 BREEDS · 180 BOOPS</span><span>✳</span></div>
+
+    <section class="gallery-section page-width" id="gallery" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE BOOP COLLECTION</p><h2 id="gallery-title">总有一只，<span>长在你的笑点上。</span></h2></div>
+        <button class="text-button" id="random-photo" type="button"><span aria-hidden="true">⤨</span> 随机碰个鼻</button>
+      </div>
+
+      <div class="filter-bar">
+        <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span class="sr-only">搜索犬种或小表情</span><input id="search" type="search" placeholder="搜犬种或小表情，试试「边牧」" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+        <label class="breed-select"><span class="sr-only">筛选犬种</span><select id="breed"><option value="">全部 36 个犬种</option></select></label>
+        <button id="favorites-filter" class="favorites-filter" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> 我的收藏 <span id="favorites-count">0</span></button>
+      </div>
+      <div class="gallery-toolbar">
+        <div class="quick-filters" aria-label="热门犬种"><button type="button" class="chip active" data-breed="" aria-pressed="true">全部</button><button type="button" class="chip" data-breed="03" aria-pressed="false">柴犬</button><button type="button" class="chip" data-breed="05" aria-pressed="false">金毛</button><button type="button" class="chip" data-breed="07" aria-pressed="false">柯基</button><button type="button" class="chip" data-breed="10" aria-pressed="false">边牧</button><button type="button" class="chip" data-breed="14" aria-pressed="false">法斗</button></div>
+        <div class="shape-control" role="group" aria-label="头像显示形状"><button type="button" data-shape="square" aria-pressed="true" title="方形头像"><span aria-hidden="true">▢</span> 方形</button><button type="button" data-shape="circle" aria-pressed="false" title="圆形头像"><span aria-hidden="true">○</span> 圆形</button></div>
+      </div>
+      <p class="results-info" id="results-info" role="status" aria-live="polite">正在迎接狗狗们…</p>
+      <div class="photo-grid" id="photo-grid"></div>
+      <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">↝ ♡ ↜</span><h3 id="empty-title">还没碰到心仪的鼻尖？</h3><p id="empty-description">换个关键词试试，比如「金毛」或「歪头」。</p><button class="button button-dark" id="reset-filters" type="button">看看全部狗狗</button></div>
+      <p class="collection-end" id="collection-end">你已经遇见了全部鼻尖。<span aria-hidden="true">♡</span> 喜欢的，就带走吧。</p>
+      <noscript><p class="noscript-note">请启用 JavaScript 来搜索和预览头像。也可以直接在下方下载全部 180 张。</p></noscript>
+    </section>
+
+    <section class="download-section page-width" id="download" aria-labelledby="download-title">
+      <div class="download-intro"><p class="eyebrow">TAKE THE WHOLE PACK</p><h2 id="download-title">喜欢太多？<br>那就<span>一窝端走。</span></h2><p>36 个犬种 × 5 种小表情，一张都不落。<br>每张 1254 × 1254 px，原始方图，随你挑选。</p></div>
+      <div class="download-options">
+        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-jpg.zip"><div><span class="download-format">JPG 全家福 <small>轻巧推荐</small></span><p>180 张 · 约 47.5 MB</p></div><span class="download-arrow" aria-hidden="true">↓</span></a>
+        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-png.zip"><div><span class="download-format">PNG 全家福</span><p>180 张 · 约 499.5 MB</p></div><span class="download-arrow" aria-hidden="true">↓</span></a>
+        <p class="download-note">整包由 GitHub Releases 提供，无需账号。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer page-width"><div><a class="footer-brand" href="./">鼻尖碰碰 <span>BOOP ATLAS</span></a><p>AI 生成的狗狗头像，给日常加一点毛茸茸。</p></div><a href="https://github.com/telagod/boop-atlas">在 GitHub 碰面 <span aria-hidden="true">↗</span></a><a class="back-top" href="#" aria-label="回到顶部">↑</a></footer>
+
+  <dialog id="preview" class="preview-dialog" aria-labelledby="preview-title" aria-describedby="preview-breed">
+    <div class="preview-shell">
+      <button class="close-preview icon-button" id="close-preview" type="button" aria-label="关闭预览">×</button>
+      <div class="preview-visual"><div id="preview-image-wrap"><img id="preview-image" width="1254" height="1254" alt=""></div><div id="image-error" class="image-error" hidden>图片暂时未能加载。<button id="retry-image" type="button">重新加载</button></div><div class="preview-navigation"><button class="icon-button" id="previous-photo" type="button" aria-label="上一张">←</button><span id="preview-position"></span><button class="icon-button" id="next-photo" type="button" aria-label="下一张">→</button></div></div>
+      <div class="preview-details"><p class="eyebrow">A LITTLE CLOSER, A LITTLE HAPPIER.</p><p id="preview-breed" class="preview-breed"></p><h2 id="preview-title"></h2><p class="preview-resolution">1254 × 1254 px · 原分辨率 JPG</p><div class="preview-shape shape-control" role="group" aria-label="预览头像形状"><button type="button" data-shape="square" aria-pressed="true">▢ 方形</button><button type="button" data-shape="circle" aria-pressed="false">○ 圆形</button></div><p class="shape-note">试试圆头像，下载仍为完整方图。</p><a class="button button-orange" id="download-photo" href="" download>下载这只狗狗 <span aria-hidden="true">↓</span></a><button class="button button-save" id="save-photo" type="button" aria-pressed="false">♡ 收藏这张</button><p class="keyboard-note">← → 切换 · Esc 关闭</p></div>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
