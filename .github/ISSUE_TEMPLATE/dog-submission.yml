@@ -1,0 +1,75 @@
+name: 小狗投稿
+description: 把自家小狗送进鼻尖碰碰头像馆，一张也欢迎。
+title: "[小狗投稿] "
+labels:
+  - 小狗投稿
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## 让你家的小狗，也来添个「旺」
+
+        一张也欢迎，不必凑齐五张。请上传你有权公开的自家小狗照片；维护者人工审核后，才会加入头像馆。提交不等于已经上墙。
+
+        **这是公开仓库。提交后，图片、文字和 GitHub 用户名都会公开。** 请先去掉人脸、门牌、住址、联系方式、项圈上的电话和照片定位等敏感信息，并清除 EXIF 等元数据。不要上传不希望被公开或下载的内容。
+
+        [完整投稿与撤下流程](https://github.com/telagod/boop-atlas/blob/main/CONTRIBUTING.md) · [查看投稿进度](https://github.com/telagod/boop-atlas/issues?q=is%3Aissue+label%3A%22%E5%B0%8F%E7%8B%97%E6%8A%95%E7%A8%BF%22)
+  - type: input
+    id: dog-name
+    attributes:
+      label: 小狗昵称 / 头像标题
+      description: 给它取一个简短、适合公开展示的小名字。
+      placeholder: 例如：旺仔 · 歪头等饭
+    validations:
+      required: true
+  - type: input
+    id: breed
+    attributes:
+      label: 犬种或串串
+      description: 不确定也没关系，可以填「串串」或「未知」。
+      placeholder: 例如：柴犬 / 柯基串串 / 未知
+    validations:
+      required: true
+  - type: textarea
+    id: photos
+    attributes:
+      label: 上传小狗照片
+      description: 将图片拖进此文本框，或使用下方的附件按钮上传。建议自然光、正面或微侧、大鼻尖清晰、眼鼻完整，尽量提供清晰原图；一张即可。请勿只贴需要登录或会过期的网盘链接。
+      placeholder: 在这里上传已清除敏感信息的照片，也可以补充想保留的构图或小故事。
+    validations:
+      required: true
+  - type: dropdown
+    id: attribution
+    attributes:
+      label: 头像馆中的署名偏好
+      description: 不显示署名只适用于头像馆；公开 Issue 仍会显示你的 GitHub 用户名。
+      options:
+        - 显示下方填写的公开昵称
+        - 显示我的 GitHub 用户名
+        - 头像馆中不显示署名
+    validations:
+      required: true
+  - type: input
+    id: public-credit
+    attributes:
+      label: 公开署名昵称（选择显示昵称时填写）
+      description: 请只填愿意公开的名字，不要填写真实联系方式。
+      placeholder: 例如：旺仔家长
+  - type: textarea
+    id: notes
+    attributes:
+      label: 给维护者的话（可选）
+      description: 可以补充摄影者授权说明、裁切偏好或图片来源；不要填写隐私资料。
+  - type: checkboxes
+    id: permissions
+    attributes:
+      label: 权利、使用范围与公开性确认
+      options:
+        - label: 我是照片的拍摄者，或已获得摄影者及其他相关权利人的许可，有权公开提交这些自家小狗照片。
+          required: true
+        - label: 我同意鼻尖碰碰 · Boop Atlas 按我的署名偏好公开展示这些照片，并为头像用途进行裁切、缩放、压缩、格式转换，供访客下载作个人头像；此授权不包含商业转售或任意商业用途。
+          required: true
+        - label: 我已检查并清除人脸、住址、门牌、联系方式、定位和照片元数据等敏感信息，理解 Issue、附件及 GitHub 用户名会公开，且公开内容可能被他人保存或缓存。
+          required: true
+        - label: 我理解投稿需人工审核，不会自动上墙；如需更正或撤下，可以在本 Issue 中提出，已被他人下载或缓存的副本可能无法收回。
+          required: true

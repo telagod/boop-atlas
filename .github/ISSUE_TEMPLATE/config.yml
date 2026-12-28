@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 阅读投稿与撤下流程
+    url: https://github.com/telagod/boop-atlas/blob/main/CONTRIBUTING.md
+    about: 上传前确认图片权利、隐私、署名和维护者审核步骤。
+  - name: 查看小狗投稿进度
+    url: https://github.com/telagod/boop-atlas/issues?q=is%3Aissue+label%3A%22%E5%B0%8F%E7%8B%97%E6%8A%95%E7%A8%BF%22
+    about: 在已有投稿中查看审核反馈、上线链接或补充信息。

@@ -1,0 +1,9 @@
+.lucky-fx{position:fixed;inset:0;z-index:100;pointer-events:none;overflow:clip;contain:layout style;perspective:1000px}
+.lucky-fx>*{position:absolute;top:0;left:0;pointer-events:none;will-change:transform,opacity;opacity:0}
+.lucky-fx__coin{object-fit:contain;filter:drop-shadow(0 5px 5px #6a310c32);transform-origin:center;backface-visibility:visible}
+.lucky-fx__spark{width:24px;height:24px;z-index:3;filter:drop-shadow(0 0 5px #ffe4a180)}
+.lucky-fx__spark svg{display:block;width:100%;height:100%;fill:#ffe4a1;stroke:#c88b32;stroke-width:.6}
+.lucky-fx__glint{width:156px;height:156px;border-radius:50%;background:conic-gradient(from 10deg,transparent 0deg,#fbe4a600 20deg,#fff3c7 40deg,transparent 58deg,transparent 190deg,#fff0bd 215deg,transparent 232deg);mask:radial-gradient(transparent 56%,#000 61%,#000 63%,transparent 69%);z-index:1}
+.lucky-fx__seal{display:flex;flex-direction:column;justify-content:center;align-items:center;width:56px;height:66px;border:1px solid #ffe4aa;border-radius:7px;outline:2px solid #a72c23;outline-offset:2px;color:#ffe8b0;background:#a72c23;box-shadow:0 4px 16px #61210e26;z-index:4;font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif;text-align:center;line-height:1.1}
+.lucky-fx__seal b{font-size:32px;font-weight:700}
+.lucky-fx__seal small{font-size:8px;letter-spacing:.16em;margin-top:3px}

@@ -1,0 +1,12 @@
+name = "YOUR_BOOP_WORKER_NAME"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[observability]
+enabled = false
+
+[[d1_databases]]
+binding = "DB"
+database_name = "YOUR_BOOP_STATS_DATABASE"
+database_id = "REPLACE_IN_PRIVATE_CONFIG_ONLY"

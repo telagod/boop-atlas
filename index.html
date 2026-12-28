@@ -4,65 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f5ec">
-  <title>鼻尖碰碰 · Boop Atlas｜180 张大鼻头狗狗头像</title>
-  <meta name="description" content="36 个犬种，180 张大鼻头狗狗头像。搜索你喜欢的狗狗，试试圆头像，把一点毛茸茸的快乐带走。">
+  <title>鼻尖碰碰 · Boop Atlas｜换上小狗头像，财运旺旺来</title>
+  <meta name="description" content="换上小狗头像，财运旺旺来。180 张狗狗头像、原创招财诗签，投一张旺票，捎一份好彩头。">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="鼻尖碰碰 · Boop Atlas">
-  <meta property="og:description" content="鼻尖一碰，快乐发生。36 个犬种，180 张大鼻头狗狗头像，等你来挑。">
+  <meta property="og:description" content="换上小狗头像，财运旺旺来。挑头像、接诗签，为喜欢的狗狗投一张旺票。">
   <meta property="og:url" content="https://telagod.github.io/boop-atlas/">
   <meta property="og:image" content="https://telagod.github.io/boop-atlas/assets/cover.jpg">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="756">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/nose.svg">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="canonical" href="https://telagod.github.io/boop-atlas/">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="lucky.css">
+  <link rel="stylesheet" href="effects.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#gallery">跳到头像图库</a>
   <header class="site-header page-width">
     <a class="brand" href="./" aria-label="鼻尖碰碰 Boop Atlas 首页">
-      <img src="assets/nose.svg" width="44" height="44" alt="">
+      <img src="assets/brand-mark.webp" width="44" height="44" alt="">
       <span><strong>鼻尖碰碰</strong><span class="brand-en">BOOP ATLAS</span></span>
     </a>
     <nav aria-label="主导航">
       <a class="nav-gallery" href="#gallery">逛逛头像</a>
       <a href="#download">整包带走 <span aria-hidden="true">↗</span></a>
-      <a class="github-link" href="https://github.com/telagod/boop-atlas" aria-label="在 GitHub 查看项目">GitHub <span aria-hidden="true">↗</span></a>
+      <a class="nav-submit" href="#contribute">投稿小狗 <span aria-hidden="true">↗</span></a><button id="effects-toggle" type="button" aria-pressed="true">特效 开</button>
     </nav>
   </header>
 
   <main>
-    <section class="hero page-width" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="live-dot"></span> 毛茸茸的头像图鉴 <span class="edition">VOL. 01 + 02</span></p>
-        <h1 id="hero-title">鼻尖一碰，<br><span>快乐发生。</span></h1>
-        <p class="hero-description">把距离拉近一点，把烦恼放远一点。<br>这里有 180 个湿漉漉的鼻尖，和一个等着换头像的你。</p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#gallery">来，挑个新头像 <span aria-hidden="true">↗</span></a>
-          <span class="hero-note">免费浏览 · 无需登录</span>
+    <section class="lucky-hero" id="luck-hero" aria-labelledby="hero-title">
+      <div class="hero-gold-frame" aria-hidden="true"></div><div class="hero-shine" aria-hidden="true"></div>
+      <div class="lucky-hero-inner page-width">
+        <div class="lucky-copy">
+          <p class="lucky-kicker"><span>旺</span> 鼻尖碰碰 · 旺旺纳福篇 <i>BOOP FOR GOOD FORTUNE</i></p>
+          <h1 id="hero-title">换上小狗头像，<br><em>财运旺旺来。</em></h1>
+          <p class="lucky-description">狗狗先「汪」一声，给你添个「旺」。<br>让可爱当头像，把好彩头带在身上。</p>
+          <div class="lucky-actions"><a class="button button-gold" href="#gallery">挑一张旺旺头像 <span aria-hidden="true">↗</span></a><button class="boop-action" id="boop-luck" type="button">碰鼻接财 <span aria-hidden="true">✧</span></button></div>
+          <details class="hero-poetry" id="hero-sign"><summary class="poetry-label"><span>今日好签 · <b data-poem-title>迎财</b></span><span>展开接福 ↗</span></summary><p data-poem-lines>小犬衔春入户来，金铃一响杏花开。<br>今朝借得汪汪意，替君迎福又招财。</p><div class="poetry-label"><button type="button" data-next-poem>换一签 ↻</button><button class="copy-blessing" type="button" data-copy-poem>复制这份祝福 ↗</button></div></details>
+          <p class="lucky-footnote">讨个谐音好彩头，愿你心有欢喜、日有小福。</p>
         </div>
-        <div class="hero-stats"><span><b>36</b> 个犬种</span><span><b>180</b> 张小表情</span><span><b>∞</b> 份好心情</span></div>
+        <div class="wangcai-scene">
+          <div class="gold-halo" aria-hidden="true"><span>招 财 纳 福</span></div><span class="fortune-seal" aria-hidden="true">福</span>
+          <button id="wangcai-boop" type="button" aria-label="轻碰招财犬，接一份旺旺祝福"><img src="assets/lucky/wangcai.webp" width="900" height="900" alt="挥爪戴金铃的柴犬捧着金元宝，向你送福" fetchpriority="high"></button>
+          <span id="hero-ingot" class="ingot-anchor" aria-hidden="true"></span>
+          <svg class="foreground-clouds" viewBox="0 0 700 120" aria-hidden="true"><defs><linearGradient id="cloudgold" x2="0" y2="1"><stop stop-color="#fff0b9"/><stop offset="1" stop-color="#c79136"/></linearGradient></defs><path d="M0 120V89q15-43 63-18 3-45 51-38 35-48 77-10 52-26 61 30 40-2 46 36h64q12-34 48-25 12-45 55-26 29-34 65-5 44-8 44 32 65-17 83 55Z" fill="#8e2520" stroke="#d8ad57"/><path d="M0 120V108q28-34 67-15 16-28 50-10 16-50 65-34 26-10 38 16 55-9 63 43h141q12-30 43-19 32-40 68-11 56-4 58 30 63-24 107 12Z" fill="url(#cloudgold)"/><path d="M34 100q19-20 39-6m53-7q25-17 44 0m315 12q33-28 55-5m61 18q17-13 42-8" fill="none" stroke="#fff5cf" stroke-width="2"/></svg>
+          <div class="today-pick"><button class="today-photo" id="hero-open" aria-label="预览拉布拉多：歪头偷看"><img id="hero-image" src="assets/thumbs/01-01.webp" width="400" height="400" alt="拉布拉多大鼻头头像"><span id="hero-label">拉布拉多 · 今日旺友</span></button><button id="hero-shuffle" type="button">换位旺友 ↻</button></div>
+        </div>
       </div>
-      <div class="hero-art">
-        <span class="boop-stamp" aria-hidden="true">BOOP!<svg viewBox="0 0 70 18"><path d="M3 12Q32 23 65 3"/></svg></span>
-        <button class="hero-photo" id="hero-open" aria-label="预览拉布拉多：歪头偷看">
-          <img id="hero-image" src="assets/jpg/01-01.jpg" width="1254" height="1254" alt="拉布拉多歪着头，把大鼻尖凑近镜头" fetchpriority="high">
-          <span class="photo-tag"><i></i><span id="hero-label">01 / 拉布拉多</span></span>
-        </button>
-        <div class="hero-caption"><span>距离 0.01 米的心动</span><button id="hero-shuffle" type="button">换一只 <span aria-hidden="true">⟳</span></button></div>
-        <svg class="hero-scribble" viewBox="0 0 90 70" aria-hidden="true"><path d="M10 62Q-1 12 47 14M34 3l15 11-16 10M59 49l13 9m-5-22 18 2"/></svg>
-      </div>
+      <p id="luck-result" class="luck-result" role="status" aria-live="polite">一声汪，一份旺。你的好心情，就是今日的小财气。</p>
     </section>
+    <section class="public-stats page-width" aria-label="全站公共统计"><div class="stat-intro"><img src="assets/lucky/paw-coin.webp" alt="" width="34" height="34"><span>旺气，大家一起攒<small id="stats-since">公共统计连接中</small></span></div><div><b id="stat-visits">—</b><span>次页面打开</span></div><div><b id="stat-votes">—</b><span>张公开旺票</span></div><div><b id="stat-downloads">—</b><span>次下载发起</span></div><button type="button" id="refresh-stats" aria-label="刷新公共统计">↻</button></section>
+    <p class="stats-status page-width" id="stats-status" role="status">正在读取真实统计；图库与下载可直接使用。</p>
 
-    <div class="ticker" aria-hidden="true"><span>小头像，大鼻头</span><span>✳</span><span>STAY CLOSE. BOOP MORE.</span><span>✳</span><span>今日份可爱，已就位</span><span>✳</span><span>36 BREEDS · 180 BOOPS</span><span>✳</span></div>
 
     <section class="gallery-section page-width" id="gallery" aria-labelledby="gallery-title">
       <div class="section-heading">
-        <div><p class="eyebrow">THE BOOP COLLECTION</p><h2 id="gallery-title">总有一只，<span>长在你的笑点上。</span></h2></div>
+        <div><p class="eyebrow">THE LUCKY DOG COLLECTION</p><h2 id="gallery-title">挑位旺友，<span>给日常添点喜。</span></h2></div>
         <button class="text-button" id="random-photo" type="button"><span aria-hidden="true">⤨</span> 随机碰个鼻</button>
       </div>
 
@@ -75,6 +78,7 @@
         <div class="quick-filters" aria-label="热门犬种"><button type="button" class="chip active" data-breed="" aria-pressed="true">全部</button><button type="button" class="chip" data-breed="03" aria-pressed="false">柴犬</button><button type="button" class="chip" data-breed="05" aria-pressed="false">金毛</button><button type="button" class="chip" data-breed="07" aria-pressed="false">柯基</button><button type="button" class="chip" data-breed="10" aria-pressed="false">边牧</button><button type="button" class="chip" data-breed="14" aria-pressed="false">法斗</button></div>
         <div class="shape-control" role="group" aria-label="头像显示形状"><button type="button" data-shape="square" aria-pressed="true" title="方形头像"><span aria-hidden="true">▢</span> 方形</button><button type="button" data-shape="circle" aria-pressed="false" title="圆形头像"><span aria-hidden="true">○</span> 圆形</button></div>
       </div>
+      <div class="sort-row"><label>逛图顺序 <select id="sort-order"><option value="default">犬种交错</option><option value="votes">按真实票数</option><option value="downloads">按下载热度</option></select></label><span id="ranking-note">每一只，都值得被看见。</span></div>
       <p class="results-info" id="results-info" role="status" aria-live="polite">正在迎接狗狗们…</p>
       <div class="photo-grid" id="photo-grid"></div>
       <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">↝ ♡ ↜</span><h3 id="empty-title">还没碰到心仪的鼻尖？</h3><p id="empty-description">换个关键词试试，比如「金毛」或「歪头」。</p><button class="button button-dark" id="reset-filters" type="button">看看全部狗狗</button></div>
@@ -83,22 +87,24 @@
     </section>
 
     <section class="download-section page-width" id="download" aria-labelledby="download-title">
-      <div class="download-intro"><p class="eyebrow">TAKE THE WHOLE PACK</p><h2 id="download-title">喜欢太多？<br>那就<span>一窝端走。</span></h2><p>36 个犬种 × 5 种小表情，一张都不落。<br>每张 1254 × 1254 px，原始方图，随你挑选。</p></div>
+      <div class="download-intro"><p class="eyebrow">TAKE THE WHOLE PACK</p><h2 id="download-title">喜欢太多？<br>那就<span>一窝端走。</span></h2><p>36 个犬种 × 5 种小表情，一张都不落。<br>每张 1254 × 1254 px，原始方图，随你挑选。保存图片后，去微信等应用的头像设置里更换。</p></div>
       <div class="download-options">
-        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-jpg.zip"><div><span class="download-format">JPG 全家福 <small>轻巧推荐</small></span><p>180 张 · 约 47.5 MB</p></div><span class="download-arrow" aria-hidden="true">↓</span></a>
-        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-png.zip"><div><span class="download-format">PNG 全家福</span><p>180 张 · 约 499.5 MB</p></div><span class="download-arrow" aria-hidden="true">↓</span></a>
-        <p class="download-note">整包由 GitHub Releases 提供，无需账号。</p>
+        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-jpg.zip"><div><span class="download-format">JPG 全家福 <small>轻巧推荐</small></span><p>180 张 · 约 47.5 MB</p></div><span class="bundle-receiver" aria-hidden="true"><img src="assets/lucky/wangcai.webp" width="900" height="900" alt=""><i class="ingot-anchor"></i></span><span class="download-arrow" aria-hidden="true">↓</span></a>
+        <a class="download-option" href="https://github.com/telagod/boop-atlas/releases/download/v1.0.0/boop-atlas-180-png.zip"><div><span class="download-format">PNG 全家福</span><p>180 张 · 约 499.5 MB</p></div><span class="bundle-receiver" aria-hidden="true"><img src="assets/lucky/wangcai.webp" width="900" height="900" alt=""><i class="ingot-anchor"></i></span><span class="download-arrow" aria-hidden="true">↓</span></a>
+        <p class="bundle-counts">公开下载发起：JPG <b id="bundle-jpg">—</b> 次 · PNG <b id="bundle-png">—</b> 次</p><p class="download-note">整包由 GitHub Releases 提供，无需账号。首版整包固定收录原有 180 张。</p><details class="poem-sign" id="bundle-sign" hidden><summary>整窝旺友，捎一份《<span data-poem-title>迎财</span>》签</summary><p data-poem-lines></p><div><button type="button" data-next-poem>换一签 ↻</button><button type="button" data-copy-poem>复制祝福 ↗</button></div></details>
       </div>
     </section>
+    <section class="contribute-section page-width" id="contribute" aria-labelledby="contribute-title"><div><p class="eyebrow">A NEW FACE, A NEW BLESSING</p><h2 id="contribute-title">让你家的小狗，<br><span>也来送一份旺。</span></h2><p>自家小狗一张就能投，串串也欢迎。<br>登录 GitHub → 填写投稿表并上传原图 → 等待人工审核。</p><a class="button button-dark" href="https://github.com/telagod/boop-atlas/issues/new?template=dog-submission.yml">投稿小狗 <span aria-hidden="true">↗</span></a><a class="contribution-progress" href="https://github.com/telagod/boop-atlas/issues?q=is%3Aissue%20label%3A%E5%B0%8F%E7%8B%97%E6%8A%95%E7%A8%BF">查询投稿进度 ↗</a></div><div class="submission-guide"><b>给未来的旺友，一点小提示</b><ol><li>选清晰、正面、大鼻头的原图，确认自己有权公开与授权加工。</li><li>写下犬种或串串、昵称与署名偏好，阅读并勾选使用授权。</li><li>投稿内容会公开。提交前移除定位，避开人脸、住址及其他隐私。</li><li>维护者审核、裁切与编号后上墙；可在原投稿中反馈或申请撤下。</li></ol><a href="https://github.com/telagod/boop-atlas/blob/main/CONTRIBUTING.md">完整投稿与维护流程 ↗</a></div></section>
+    <section class="counting-notes page-width"><details><summary>旺票、访问与下载，怎么计？</summary><p>统计从本次公共服务上线开始，不追补过去的数据。页面可见时，每次新打开或刷新计一次，不代表独立访客；筛选、预览和投票不增加访问量。每个匿名浏览器对每张图最多一票，可撤回；清除本机浏览器数据会丢失这个匿名身份，收藏另存于本机。</p><p>下载统计是主动发起的次数，不代表图片已经保存到磁盘；同一页面 30 秒内对同一文件的重复点击或重试合并一次，单张 JPG、JPG 整包和 PNG 整包分开记。服务异常时显示未确认或上次同步的数据，不用假数字替代；原图与下载仍可使用。</p><p>不要求登录，不保存原始 IP，不建立访客画像。为防滥用，短时请求会受到限制。招财主题与原创诗签都是谐音祝福，不承诺实际财务收益。</p></details></section>
   </main>
 
-  <footer class="site-footer page-width"><div><a class="footer-brand" href="./">鼻尖碰碰 <span>BOOP ATLAS</span></a><p>AI 生成的狗狗头像，给日常加一点毛茸茸。</p></div><a href="https://github.com/telagod/boop-atlas">在 GitHub 碰面 <span aria-hidden="true">↗</span></a><a class="back-top" href="#" aria-label="回到顶部">↑</a></footer>
+  <footer class="site-footer page-width"><div><a class="footer-brand" href="./">鼻尖碰碰 <span>BOOP ATLAS</span></a><p>AI 生成的初始头像与招财美术 · 愿每一声汪，都添一份旺。</p></div><a href="https://github.com/telagod/boop-atlas">在 GitHub 碰面 <span aria-hidden="true">↗</span></a><a class="back-top" href="#" aria-label="回到顶部">↑</a></footer>
 
   <dialog id="preview" class="preview-dialog" aria-labelledby="preview-title" aria-describedby="preview-breed">
+    <button class="close-preview icon-button" id="close-preview" type="button" aria-label="关闭预览">×</button>
     <div class="preview-shell">
-      <button class="close-preview icon-button" id="close-preview" type="button" aria-label="关闭预览">×</button>
       <div class="preview-visual"><div id="preview-image-wrap"><img id="preview-image" width="1254" height="1254" alt=""></div><div id="image-error" class="image-error" hidden>图片暂时未能加载。<button id="retry-image" type="button">重新加载</button></div><div class="preview-navigation"><button class="icon-button" id="previous-photo" type="button" aria-label="上一张">←</button><span id="preview-position"></span><button class="icon-button" id="next-photo" type="button" aria-label="下一张">→</button></div></div>
-      <div class="preview-details"><p class="eyebrow">A LITTLE CLOSER, A LITTLE HAPPIER.</p><p id="preview-breed" class="preview-breed"></p><h2 id="preview-title"></h2><p class="preview-resolution">1254 × 1254 px · 原分辨率 JPG</p><div class="preview-shape shape-control" role="group" aria-label="预览头像形状"><button type="button" data-shape="square" aria-pressed="true">▢ 方形</button><button type="button" data-shape="circle" aria-pressed="false">○ 圆形</button></div><p class="shape-note">试试圆头像，下载仍为完整方图。</p><a class="button button-orange" id="download-photo" href="" download>下载原图 <span aria-hidden="true">↓</span></a><button class="button button-save" id="save-photo" type="button" aria-pressed="false">♡ 收藏这张</button><p class="keyboard-note">← → 切换 · Esc 关闭</p></div>
+      <div class="preview-details"><p class="eyebrow">A LITTLE CLOSER, A LITTLE HAPPIER.</p><p id="preview-breed" class="preview-breed"></p><h2 id="preview-title"></h2><p class="preview-resolution">1254 × 1254 px · 原分辨率 JPG</p><p class="preview-origin" id="preview-origin" hidden><a id="contribution-source" href="https://github.com/telagod/boop-atlas/issues">原投稿与授权 ↗</a></p><div class="preview-shape shape-control" role="group" aria-label="预览头像形状"><button type="button" data-shape="square" aria-pressed="true">▢ 方形</button><button type="button" data-shape="circle" aria-pressed="false">○ 圆形</button></div><p class="shape-note">试试圆头像，下载仍为完整方图。</p><div class="download-row"><a class="button button-orange" id="download-photo" href="" download>下载头像 <span aria-hidden="true">↓</span></a><div class="preview-mascot" aria-hidden="true"><img src="assets/lucky/wangcai.webp" width="900" height="900" alt=""><span id="preview-ingot" class="ingot-anchor"></span></div></div><button class="button button-save" id="save-photo" type="button" aria-pressed="false">♡ 收藏这张</button><button class="preview-vote" id="preview-vote" type="button" aria-pressed="false" disabled>投一张旺票 · —</button><p class="save-guidance" id="save-guidance">下载头像并保存后，前往微信等应用的头像设置更换。</p><details class="poem-sign" id="preview-sign" open><summary>给这位旺友的《<span data-poem-title>迎财</span>》签</summary><p data-poem-lines></p><div><button type="button" data-next-poem>换一签 ↻</button><button type="button" data-copy-poem>复制祝福 ↗</button></div></details><p class="keyboard-note">← → 切换 · Esc 关闭</p></div>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
